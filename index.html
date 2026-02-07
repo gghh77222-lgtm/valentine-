@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    margin: 0;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4f7a;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .slide { display: none; }
+  .slide.active { display: block; }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="lock">
+  <h2>🔒 Enter the password</h2>
+  <p style="opacity:.8">Hint: our special date 🤍</p>
+  <input type="password" id="pass" placeholder="password">
+  <br>
+  <button onclick="unlock()">Unlock</button>
+  <p id="err" style="color:#ffd1d1;"></p>
+</div>
+
+<div class="box" id="content" style="display:none;">
+  <div class="slide active">
+    <h2>Hey babes 🤍</h2>
+    <p>Even from miles away,<br>you’re my favorite place.</p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h2>I need you to know</h2>
+    <p>Every day I choose you.<br>Distance could never change that.</p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="slide">
+    <h2>So…</h2>
+    <p style="font-size:20px;">Will you be my Valentine? 💌</p>
+    <button onclick="next()">YES ❤️</button>
+  </div>
+
+  <div class="slide">
+    <h2>🥹❤️</h2>
+    <p>You just made me the happiest person alive.<br>Happy Valentine’s Day.</p>
+  </div>
+</div>
+
+<script>
+  const correct = "1101";
+  let i = 0;
+
+  function unlock() {
+    if (document.getElementById("pass").value === correct) {
+      document.getElementById("lock").style.display = "none";
+      document.getElementById("content").style.display = "block";
+    } else {
+      document.getElementById("err").innerText = "Wrong password… try again 🤍";
+    }
+  }
+
+  function next() {
+    const slides = document.querySelectorAll(".slide");
+    slides[i].classList.remove("active");
+    i++;
+    slides[i].classList.add("active");
+  }
+</script>
+
+</body>
+</html>
